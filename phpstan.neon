@@ -1,0 +1,235 @@
+parameters:
+    level: max
+    reportUnmatchedIgnoredErrors: false
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - devpsoft-fb-pixel-capi.php
+        - includes
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    scanFiles:
+        - ../tools/plugin-analysis/devpro-fb-pixel-capi/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+        - ../tools/plugin-analysis/devpro-fb-pixel-capi/vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - ../tools/plugin-analysis/devpro-fb-pixel-capi/vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
+    excludePaths:
+        analyse:
+            - vendor
+            - assets
+    ignoreErrors:
+        -
+            message: '#Call to function function_exists\(\) with .* will always evaluate to true\.#'
+            paths:
+                - includes/*
+        -
+            message: '#Constant .* not found\.#'
+            paths:
+                - vendor/*
+        -
+            identifier: argument.type
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: assignOp.invalid
+            paths:
+                - includes/courier/*
+        -
+            identifier: binaryOp.invalid
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+        -
+            identifier: booleanOr.rightAlwaysFalse
+            paths:
+                - includes/courier-history/*
+        -
+            identifier: cast.double
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: cast.int
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+        -
+            identifier: cast.string
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: encapsedStringPart.nonString
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+        -
+            identifier: foreach.nonIterable
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+        -
+            identifier: function.alreadyNarrowedType
+            paths:
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: method.nonObject
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier-history/*
+        -
+            identifier: method.unused
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: booleanOr.rightAlwaysFalse
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+        -
+            identifier: missingType.iterableValue
+            paths:
+                - includes/courier/*
+        -
+            identifier: offsetAccess.invalidOffset
+            paths:
+                - includes/courier/*
+        -
+            identifier: offsetAccess.nonOffsetAccessible
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: preInc.type
+            paths:
+                - includes/courier/*
+        -
+            identifier: property.nonObject
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+        -
+            identifier: requireOnce.fileNotFound
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+        -
+            identifier: return.type
+            paths:
+                - includes/class-dpfb-incomplete-orders.php
+                - includes/courier/*
+                - includes/courier-history/*
+        -
+            identifier: argument.type
+            paths:
+                - includes/class-dpfb-admin-settings.php
+                - includes/class-dpfb-browser-tracking.php
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+                - includes/class-dpfb-utils.php
+                - includes/class-dpfb-woocommerce-events.php
+        -
+            identifier: cast.double
+            paths:
+                - includes/class-dpfb-admin-settings.php
+                - includes/class-dpfb-browser-tracking.php
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+        -
+            identifier: cast.int
+            paths:
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+        -
+            identifier: cast.string
+            paths:
+                - includes/class-dpfb-admin-settings.php
+                - includes/class-dpfb-browser-tracking.php
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+                - includes/class-dpfb-woocommerce-events.php
+        -
+            identifier: empty.property
+            paths:
+                - includes/class-dpfb-utils.php
+        -
+            identifier: foreach.nonIterable
+            paths:
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-utils.php
+        -
+            identifier: function.alreadyNarrowedType
+            paths:
+                - includes/class-dpfb-admin-settings.php
+                - includes/class-dpfb-browser-tracking.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+        -
+            identifier: identical.alwaysTrue
+            paths:
+                - includes/class-dpfb-utils.php
+        -
+            identifier: greater.alwaysTrue
+            paths:
+                - includes/class-dpfb-utils.php
+        -
+            identifier: instanceof.alwaysTrue
+            paths:
+                - includes/class-dpfb-browser-tracking.php
+        -
+            identifier: isset.property
+            paths:
+                - includes/class-dpfb-utils.php
+        -
+            identifier: method.nonObject
+            paths:
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+        -
+            identifier: method.unused
+            paths:
+                - includes/class-dpfb-catalog-feed.php
+        -
+            identifier: missingType.iterableValue
+            paths:
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+                - includes/class-dpfb-plugin.php
+        -
+            identifier: notIdentical.alwaysFalse
+            paths:
+                - includes/class-dpfb-plugin.php
+        -
+            identifier: offsetAccess.nonOffsetAccessible
+            paths:
+                - includes/class-dpfb-browser-tracking.php
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+                - includes/class-dpfb-utils.php
+                - includes/class-dpfb-woocommerce-events.php
+        -
+            identifier: requireOnce.fileNotFound
+            paths:
+                - includes/class-dpfb-catalog-feed.php
+        -
+            identifier: return.type
+            paths:
+                - includes/class-dpfb-browser-tracking.php
+                - includes/class-dpfb-catalog-feed.php
+                - includes/class-dpfb-server-capi.php
+                - includes/class-dpfb-utils.php
+        -
+            identifier: ternary.alwaysTrue
+            paths:
+                - includes/class-dpfb-utils.php
+        -
+            identifier: return.type
+            paths:
+                - includes/licensing/class-dpfb-license-admin.php

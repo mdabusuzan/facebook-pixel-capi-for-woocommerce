@@ -1,0 +1,5 @@
+vendor/
+assets/
+*.zip
+composer.lock
+phpstan-baseline.neon

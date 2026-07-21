@@ -1,0 +1,18 @@
+{
+  "name": "devpsoft/devpsoft-fb-pixel-capi",
+  "description": "DevPsoft Facebook Pixel & CAPI for WooCommerce plugin",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "facebook/php-business-sdk": "^19.0"
+  },
+  "autoload": {
+    "classmap": [
+      "includes/"
+    ]
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}

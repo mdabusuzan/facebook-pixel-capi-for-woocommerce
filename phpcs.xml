@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<ruleset name="DevPsoft FB Pixel CAPI">
+	<description>PHPCS rules for DevPsoft FB Pixel CAPI.</description>
+	<file>.</file>
+	<arg name="extensions" value="php"/>
+	<rule ref="WordPress"/>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+</ruleset>
